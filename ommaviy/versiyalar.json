@@ -1,0 +1,72 @@
+{
+ "versiyalar": [
+  {
+   "v": "0.2.0",
+   "sana": "2026-12-27",
+   "yangi": [
+    "O'zi yangilanadi: yangi versiya fonda yuklanadi va ilova yopilganda o'rnatiladi. O'yindagi mod ham birga yangilanadi.",
+    "Modlar bo'limi: moddagi blok va buyumlar jihozlarga qo'shiladi, yerga qo'yasiz yoki qahramon qo'liga berasiz.",
+    "Qo'shimcha mod faylini (.jar) ilovaning o'ziga ham qo'shsa bo'ladi.",
+    "Qo'llanma qaytadan yozildi: har bo'lim qadamlar bilan, qidiruvi ham bor. Bo'limlarning o'zida «?» tugmasi turadi.",
+    "Profilga o'z suratingizni qo'yasiz. Premium tugmasi pochtangizni nusxalab, Telegram botni ochadi.",
+    "Sozlamalarda hamma versiyalar va ularda nima o'zgargani yozilgan."
+   ],
+   "tuzatildi": [
+    "Modli dunyoda yozilgan kinoda mod bloklari ko'rinmasdi.",
+    "Yozib olingan kadrda kamera o'yindagidan balandroq turib qolardi.",
+    "Rol yozilganda qo'lda turgan mod buyumi yo'qolib qolardi."
+   ],
+   "toliq": {
+    "hajm": 277465600,
+    "sha": "c8d25cb65c0894af063734a35c2d037644f827f39b3f7a9f65b1e81d367668b2"
+   },
+   "kichik": {
+    "hajm": 67161088,
+    "sha": "9fb9966dc390a1577b0f4b58a7c8ee0cee6106b6cb8b950eb25a15a0c177e170",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "Meha4WFYofi9Q-i6jPMZMtrQ97fLLMKJSJrG0doJ-PT1r2nDYooMywdXoO-5YwoQF5b1QD5P3ORFC_AslMutBg"
+  },
+  {
+   "v": "0.1.4",
+   "sana": "2026-12-27",
+   "yangi": [
+    "Bosh sahifada yangi versiya chiqqani haqida xabar.",
+    "Profilda pochtani nusxalash va Premium olish qadamlari."
+   ],
+   "tuzatildi": []
+  },
+  {
+   "v": "0.1.3",
+   "sana": "2026-12-27",
+   "yangi": [
+    "Premium 35 kunga beriladi, qolgan muddat Profilim bo'limida ko'rinadi."
+   ],
+   "tuzatildi": []
+  },
+  {
+   "v": "0.1.2",
+   "sana": "2026-12-27",
+   "yangi": [
+    "Premium Telegram bot orqali olinadi."
+   ],
+   "tuzatildi": []
+  },
+  {
+   "v": "0.1.1",
+   "sana": "2026-12-27",
+   "yangi": [
+    "O'rnatish fayli uchun SHA-256 nazorat kodlari yangilandi."
+   ],
+   "tuzatildi": []
+  },
+  {
+   "v": "0.1.0",
+   "sana": "2026-12-27",
+   "yangi": [
+    "Birinchi ommaviy versiya."
+   ],
+   "tuzatildi": []
+  }
+ ]
+}

@@ -161,7 +161,9 @@ code { font: 500 .92em Consolas, monospace; padding: 2px 6px; border-radius: 4px
 .install .mod-get li::before { content: counter(m); position: absolute; left: 0; top: 0; margin: 0; width: 28px; height: 28px; display: grid; place-items: center; font: 700 16px Onest, sans-serif; letter-spacing: 0; color: #fff; background: var(--blue); border-radius: 5px; }
 footer { padding: 52px var(--pad); display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; color: #c9d7f0; background: #060f26; font-size: 15px; --m1: #2f7bff; --m2: #8dbaff; --m3: #fff; } [data-theme=dark] footer { background: #040a1a; } footer b { font: 700 22px Onest, sans-serif; color: #fff; } footer p { grid-column: 1 / -1; margin-top: 14px; max-width: 78ch; }
 
-@media (max-width: 1140px) { .top nav a:nth-child(n+5) { display: none; } }
+.top nav a, .get { white-space: nowrap; } .tarix { scroll-margin-top: 36px; }
+@media (max-width: 1360px) { .top nav a:nth-child(n+4):nth-child(-n+6) { display: none; } }
+@media (max-width: 1040px) { .top nav a:nth-child(n+3):nth-child(-n+6) { display: none; } }
 @media (max-width: 860px) {
   body { font-size: 17px; } .top { height: 58px; } html { scroll-padding-top: 58px; } .brand { padding-right: 10px; } .top nav { visibility: hidden; width: 0; } .top nav a { display: none; } #rejim { width: 52px; } .get { padding: 0 14px; font-size: 15px; margin-inline: 2px var(--pad); }
   .hero { height: auto; max-height: none; min-height: 0; display: flex; flex-direction: column; } .say { order: 0; padding: 34px var(--pad) 0; align-self: stretch; } .say p { margin: 18px 0 22px; } .pavilion { order: 1; position: relative; inset: auto; height: min(58svh, 480px); background: none; } .solo { order: 2; margin: 0 var(--pad) 20px; } .hero { background: linear-gradient(var(--bg), var(--hall2) 55%, var(--hall3)); } #flickRasm { left: 50%; } .cta { gap: 12px; }
@@ -206,3 +208,14 @@ footer { padding: 52px var(--pad); display: grid; grid-template-columns: auto 1f
 .tcard small { margin-top: 14px; color: var(--soft); font-size: 13.5px; line-height: 1.5; }
 .tcard small b { color: var(--ink); }
 @media (max-width: 640px) { .tgrid { grid-template-columns: 1fr; } }
+
+/* ===== Versiyalar ===== */
+.tarix { padding: 0 var(--pad) var(--gap); } .tarix .mid { padding: 0; }
+.vers { max-width: 920px; margin: 0 auto; }
+.vers summary { align-items: baseline; justify-content: flex-start; } .vers summary::after { margin-left: auto; align-self: center; }
+.vers summary b { font: 800 26px/1 Geologica, sans-serif; letter-spacing: -.03em; min-width: 84px; } .vers .last summary b { font-size: clamp(38px, 4vw, 56px); min-width: 0; color: var(--blue); }
+.vers summary span { font-weight: 400; font-size: 16px; color: var(--soft); }
+.vin { padding: 0 4px 30px; } .vtxt { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px clamp(28px, 4vw, 56px); } .vtxt > :only-child { grid-column: 1 / -1; }
+.vtxt h4 { margin: 0 0 10px; font-size: 18px; } .vtxt ul { margin: 0; padding-left: 20px; display: grid; gap: 9px; color: var(--soft); font-size: 17px; line-height: 1.5; } .vtxt li::marker { color: var(--blue); }
+.vin .btn { margin-top: 28px; } .vin .old { display: inline-block; margin-top: 16px; color: var(--blue); font-size: 16px; }
+@media (max-width: 640px) { .vtxt { grid-template-columns: 1fr; } }

@@ -236,6 +236,19 @@ for (const [id, title] of MONTAJ) {
   pickVer(mc);
 }
 
+// ---- Versiyalar: ilova ham shu ro'yxatni o'qiydi ----
+fetch('versiyalar.json').then((r) => r.json()).then(({ versiyalar }) => {
+  const OYLAR = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  const kun = (s) => { const [y, m, d] = s.split('-').map(Number); return `${d}-${OYLAR[m - 1]}, ${y}`; };
+  const matn = (e) => [['Yangi', e.yangi], ['Tuzatildi', e.tuzatildi]].filter(([, l]) => l && l.length).map(([t, l]) => { const d = make('div'); const u = make('ul'); for (const x of l) u.append(make('li', '', x)); d.append(make('h4', '', t), u); return d; });
+  $('vers').replaceChildren(...versiyalar.map((e, i) => {
+    const d = make('details', i ? '' : 'last'); d.open = !i; const s = make('summary'); s.append(make('b', '', e.v), make('span', '', i ? kun(e.sana) : `${kun(e.sana)}, eng yangisi`)); const in_ = make('div', 'vin'); const w = make('div', 'vtxt'); w.append(...matn(e)); in_.append(w);
+    const a = make('a', i ? 'old' : 'btn', i ? `${e.v} ni yuklab olish` : 'Windows uchun yuklab olish'); a.rel = 'noopener'; a.href = `https://github.com/${OMBOR}/releases/download/v${e.v}/Flickcube-Setup.exe`; in_.append(a); d.append(s, in_); return d;
+  }));
+  const e = versiyalar[0]; if (e.toliq) for (const s of document.querySelectorAll('[data-size]')) s.textContent = `Windows 10 va 11, ${Math.round(e.toliq.hajm / 1048576)} MB, versiya ${e.v}`;
+  if (location.hash === '#versiyalar-tarixi') $('versiyalar-tarixi').scrollIntoView();
+}).catch(() => { $('versiyalar-tarixi').hidden = true; });
+
 // Yuqoridagi bo'lim nomi
 for (const a of document.querySelectorAll('.top nav a')) seen(document.querySelector(a.hash), (on) => a.classList.toggle('on', on), '-45% 0px -50% 0px');
 for (const s of document.querySelectorAll('[data-size]')) s.textContent = `Windows 10 va 11, ${SIZE} MB`;
