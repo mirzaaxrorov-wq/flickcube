@@ -2,7 +2,7 @@
 # Windows PowerShell: Get-FileHash <fayl> -Algorithm SHA256
 # Natija shu ro'yxatdagi bilan bir xil bo'lsa, fayl buzilmagan.
 
-e2586b05af17856330740d5f24ea51d782d5c782d4b88d36c6cbd6db79b8221c  Flickcube-Setup.exe
+f836903588d03586a15f27ecd5415ebf2f23a4efd58eb07b6c753e221b1d4731  Flickcube-Setup.exe
 9aeaf41c198d61e5f199456c093d412f26f4048c86b5cba22baefd08dac56113  flickcube-fabric-1.21.1-0.2.0.jar
 ef862ac5d14c98811e57ac9eefa16ea9d4384e65bc3a3c14075af5debe286624  flickcube-fabric-1.21.10-0.2.0.jar
 8e24ec7e8137b8b2fd07986e13510ee6b276b93e37011dc48e340d63a61a03d6  flickcube-fabric-1.21.11-0.2.0.jar
