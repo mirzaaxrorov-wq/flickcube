@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Xavfsizlik: faqat o'z fayllarimiz va Google Fonts; ichki skriptlar aniq hash bilan (importmap va rejim).
+     Ichki skript matni o'zgarsa, hashni qayta hisoblang. frame-ancestors/HSTS sarlavhada (server.cjs, _headers). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Flickcube: Minecraft animatsiyasini o'zingiz yasang</title>
+<meta name="description" content="Minecraft'da rolni o'zingiz o'ynaysiz yoki tayyor harakatni tanlaysiz, kamera va chiroqni qo'yasiz. Tayyor filmni o'yinning o'zi yozadi. Windows uchun, o'zbek tilida.">
+<meta property="og:title" content="Flickcube">
+<meta property="og:description" content="Minecraft animatsiyasini o'zingiz yasang. Windows uchun, o'zbek tilida.">
+<meta property="og:image" content="media/hero-day.webp">
+<meta name="theme-color" content="#eef4fe">
+<link rel="icon" href="flickcube.ico">
+<script>
+// Rejim sahifa chizilishidan oldin qo'yiladi: miltillash bo'lmaydi
+(function () { var t; try { t = localStorage.getItem('rejim'); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+</script>
+<script type="importmap">{"imports":{"three":"./jonli/three.module.js"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sayt.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#bosh"><svg class="mark" width="36" height="33" viewBox="4 8 92 84" aria-hidden="true"><path class="m1" d="M74.59 53.10L88.63 53.10L70.21 85.01L33.37 85.01L40.39 72.85Z"/><path class="m2" d="M35.02 69.75L28.00 81.91L9.58 50.00L28.00 18.09L35.02 30.25Z"/><path class="m3" d="M40.39 27.15L33.37 14.99L70.21 14.99L88.63 46.90L74.59 46.90Z"/></svg><span>Flickcube</span></a>
+  <nav><a href="#yozish">Yozib olish</a><a href="#ai">AI yordamchi</a><a href="#qahramon">Qahramon</a><a href="#harakat">Harakatlar</a><a href="#kamera">Kamera</a><a href="#sahna">Sahnalar</a><a href="#tariflar">Tariflar</a></nav>
+  <button id="rejim" type="button" aria-label="Qorong'i rejim"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" shape-rendering="crispEdges"><g class="sun"><path fill="#ffb11f" d="M14 1h4v4h-4zM14 27h4v4h-4zM1 14h4v4H1zM27 14h4v4h-4zM5 5h3v3H5zM24 5h3v3h-3zM5 24h3v3H5zM24 24h3v3h-3z"/><path fill="#ffd34d" d="M9 9h14v14H9z"/><path fill="#fff0b0" d="M12 12h8v8h-8z"/></g><g class="moon"><path fill="#dfe8f7" d="M6 6h20v20H6z"/><path fill="#a9b9d6" d="M9 9h5v5H9zM18 13h4v4h-4zM11 19h4v3h-4zM20 21h3v3h-3z"/></g></svg></button>
+  <a class="get" href="#ornatish">Yuklab olish</a>
+</header>
+
+<main id="bosh">
+<section class="hero">
+  <div class="pavilion" id="pavilion"><img src="media/flick.webp" alt="Flick, Flickcube qahramoni" id="flickRasm"><canvas id="jonli" hidden aria-label="Jonli 3D qahramon. Sichqoncha bilan aylantirsa bo'ladi"></canvas></div>
+  <div class="say">
+    <h1>Minecraft animatsiyasini o'zingiz yasang</h1>
+    <p>Rolni o'yinda o'zingiz o'ynang yoki tayyor harakatni tanlang. Kamera va chiroqni qo'ying, filmni Minecraft'ning o'zi yozib beradi.</p>
+    <div class="cta"><a class="btn" data-setup href="yuklash/Flickcube-Setup.exe" download>Windows uchun yuklab olish</a><small data-size></small></div>
+  </div>
+  <div class="tl solo">
+    <div class="tl-bar"><button class="pp" id="pp1" type="button" aria-label="To'xtatish"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="i-play" d="M7 4.5v15l12-7.5z"/></svg></button><output id="vaqt1">0:00.0</output><span>Bu video emas, jonli 3D. Blokni bosing yoki Flick'ni ushlab aylantiring.</span></div>
+    <div class="tl-main"><div class="heads"><div>Flick</div></div><div class="rows" id="solo" role="slider" tabindex="0" aria-label="Harakat vaqti" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><div class="row"></div><i class="ph"></i></div></div>
+  </div>
+</section>
+
+<section class="kino">
+  <div class="mid"><h2>Bir necha blok, to'liq film</h2><p>Har qahramon, kamera va effekt o'z qatorida turadi. Ekrandagi jang pastdagi bloklardan yig'ilgan, chiziqni surib ko'ring.</p></div>
+  <div class="deck" id="deck">
+    <video id="hero" muted loop playsinline preload="none" aria-label="Ikki qahramonning qilich jangi"></video>
+    <div class="tl">
+      <div class="tl-bar"><button class="pp" id="play" type="button" aria-label="To'xtatish"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="i-play" d="M7 4.5v15l12-7.5z"/></svg></button><output id="clock">0:00.0</output></div>
+      <div class="tl-main"><div class="heads" id="heads"></div><div class="rows" id="rows" role="slider" tabindex="0" aria-label="Video vaqti" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><i class="ph" id="head"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rol" id="yozish">
+  <div class="swap" id="rolv"></div>
+  <div class="rol-in">
+    <div class="rol-text"><h2>Hamma rolni o'zingiz o'ynaysiz</h2><p>Minecraft'da K tugmasini bosing va rolni ijro eting: yuring, gapiring, urishing. Keyin yozuv yonida ikkinchi, uchinchi odamni ham o'zingiz o'ynaysiz. Film ilovadagi "Yozib olinganlar"ga o'zi tushadi.</p></div>
+    <div class="takes" id="takes"></div>
+  </div>
+</section>
+
+<section class="ai" id="ai">
+  <div class="ai-text">
+    <h2>Ayting, sahna o'zgaradi</h2>
+    <p>AI yordamchiga oddiy so'z bilan yozasiz. U harakat, kamera, ob-havo va yozuvni vaqt chizig'iga o'zi qo'yadi. G'oyangiz bo'lsa, AI rejissyor undan butun film yig'adi.</p>
+    <div class="chat" id="chat"></div>
+    <p class="note">To'rtta buyruqni ham haqiqiy yordamchi bajargan, video o'sha natijaning o'zi.</p>
+  </div>
+  <div class="ai-see"><div class="swap" id="aiv"></div>
+    <ul><li>Kompyuteringizning o'zida ishlaydi</li><li>API kalit va obuna so'ralmaydi</li><li>Internet faqat modelni bir marta yuklashga kerak</li></ul></div>
+</section>
+
+<section class="maker" id="qahramon">
+  <div class="mid"><h2>O'z qahramoningizni yarating</h2><p>Flick'dan boshlang yoki o'z skiningizni yuklang. Yuzda faqat skinning ko'zi va og'zi qimirlaydi, ustiga hech narsa chizilmaydi.</p></div>
+  <div class="bench">
+    <div class="side"><h3>Rang</h3><div class="colors" id="ranglar"></div><h3>Yuz</h3><div class="opts" id="yuzlar"></div></div>
+    <div class="booth" id="booth"><div><canvas id="jonli2" aria-label="Kiyintirilayotgan 3D qahramon"></canvas></div></div>
+    <div class="side"><h3>Kiyim</h3><div class="opts" id="kiyimlar"></div></div>
+  </div>
+</section>
+
+<section class="moves" id="harakat">
+  <div class="mid"><h2>111 ta tayyor harakat</h2><p>Jang, raqs, his-tuyg'u, akrobatika. Yoqmagan joyini poza muharririda qo'l-oyog'idan ushlab to'g'rilaysiz.</p></div>
+  <div class="wall" id="wall" tabindex="0" role="group" aria-label="Harakatlar devori. Chap va o'ng tugmalar bilan aylantiring"><div class="ring" id="ring"></div></div>
+  <div class="ticker" id="ticker" aria-hidden="true"></div>
+</section>
+
+<section class="cams" id="kamera">
+  <div class="swap" id="cam"></div>
+  <div class="cam-in"><h2>Kamerani operator kabi yurgizing</h2><div id="camlist" class="strip"></div><p>38 xil tayyor kadr bor. O'yinda o'zingiz uchib yurib, kamera yo'lini ham yozib olasiz.</p></div>
+</section>
+
+<section class="mocap" id="video">
+  <div class="cmp" id="cmp">
+    <video id="skel" src="media/skel-lazgi.mp4" muted loop playsinline preload="metadata" hidden></video>
+    <canvas width="1080" height="1080" role="img" aria-label="Chapda odamdan olingan nuqtalar, o'ngda shu harakatni bajarayotgan qahramon"></canvas>
+    <i class="bar"><b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></b></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Nuqtalar va qahramonni solishtirish">
+  </div>
+  <div class="mocap-text">
+    <h2>Siz raqsga tushing, qahramon takrorlaydi</h2>
+    <dl>
+      <div><dt>Harakat videodan yoki kameradan</dt><dd>Tayyor videoni yuklaysiz yoki kamera oldida o'zingiz turasiz.</dd></div>
+      <div><dt>Og'iz ovozga ergashadi</dt><dd>Mikrofonga gapiring, audio yuklang yoki do'stlaringizning ovozini qo'ying.</dd></div>
+      <div><dt>Kompyuteringizdan chiqmaydi</dt><dd>Video va ovoz shu kompyuterning o'zida tahlil qilinadi.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="light" id="chiroq">
+  <div class="swap" id="lt"></div>
+  <div class="panel"><h2>Raqs bitta, chiroq oltita</h2><p>Chiroqni almashtiring, sahnaning kayfiyati o'zgaradi.</p><div id="ltlist"></div></div>
+</section>
+
+<section class="ready" id="sahna">
+  <div class="mid"><h2>Tayyor sahnadan boshlang</h2><p>11 ta shablon bor. Ism, skin va gaplarni o'zgartirasiz, qolgani joyida turadi.</p></div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Shablonlar"></div>
+  <div class="reel-nav"><button type="button" id="prev" aria-label="Oldingi sahna"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="dots"></div><button type="button" id="next" aria-label="Keyingi sahna"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section class="montaj" id="montaj">
+  <div class="mid"><h2>Sarlavha va bezaklar ham shu yerda</h2><p>YouTube videolari uchun 87 ta tayyor montaj animatsiyasi. Yozuvini almashtirasiz va videoga saqlaysiz.</p></div>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<section class="ilova" id="ilova">
+  <div class="mid"><h2>Ilovaning ichi</h2><div class="tabs" id="oynalar"></div></div>
+  <div class="oyna"><img id="oyna" width="1440" height="900" alt="" loading="lazy" decoding="async"></div>
+  <dl class="more">
+    <div><dt>O'z mapingizda</dt><dd>Minecraft dunyongizni tanlaysiz, sahna o'sha joyda bo'ladi.</dd></div>
+    <div><dt>O'yinning ovozlari</dt><dd>Qadam, zarba va portlash tovushlari harakatga qarab o'zi qo'yiladi.</dd></div>
+    <div><dt>Hech narsa yo'qolmaydi</dt><dd>Har o'zgarish o'zi saqlanadi, eski holatga qaytsa bo'ladi.</dd></div>
+  </dl>
+</section>
+
+<section class="tarif" id="tariflar">
+  <div class="mid"><h2>Tariflar</h2><p>Flickcube bepul ishlaydi. Premium — bir marta olasiz, hamma cheklov ochiladi. Premium Google hisobingizga bog'lanadi. AI esa kompyuteringizning o'zida ishlaydi.</p></div>
+  <div class="tgrid">
+    <div class="tcard">
+      <h3>Bepul</h3>
+      <p class="tprice">$0</p>
+      <ul>
+        <li>Videolar 1 daqiqagacha</li>
+        <li>AI rejissyor — 1 daqiqalik film</li>
+        <li>Harakat olish siliqligi 50% gacha</li>
+        <li>5 ta map</li>
+        <li>Loyihalar uchun 1 GB joy</li>
+        <li>Montajning asosiy turlari</li>
+        <li>AI agent — cheksiz</li>
+        <li>Poza muharriri, kiyintirish, shablonlar</li>
+      </ul>
+    </div>
+    <div class="tcard prem">
+      <div class="tbadge">Premium</div>
+      <h3>Premium</h3>
+      <p class="tprice">$5 <span class="tonce">bir martalik</span></p>
+      <ul>
+        <li>Cheksiz uzunlikdagi videolar</li>
+        <li>AI uzun filmlar yasaydi</li>
+        <li>Harakat siliqligi to'liq (100%)</li>
+        <li>Cheksiz map</li>
+        <li>Loyihalar uchun joy cheksiz</li>
+        <li>Montajning hamma turi — 3D, ijtimoiy, kino</li>
+        <li>AI agent — cheksiz</li>
+        <li>Poza muharriri, kiyintirish, shablonlar</li>
+      </ul>
+      <a class="btn" id="sotib" href="https://t.me/flickcube" rel="noopener">Premium sotib olish</a>
+      <small>Premium Google hisobingizga bog'lanadi. Sotib olgach, ilovada «Profilim» bo'limida o'sha hisob bilan kirib, «Oldim, tekshir»ni bosing.</small>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="ornatish">
+  <div class="mid"><h2>Uch qadamda o'rnating</h2></div>
+  <ol>
+    <li><h3>Flickcube'ni o'rnating</h3><p>Faylni oching va «O'rnatish»ni bosing. «Minecraft modini ham o'rnatish»ni belgilab, o'yin versiyangizni tanlasangiz, mod ham joyiga tushadi.</p><a class="btn" data-setup href="yuklash/Flickcube-Setup.exe" download>Windows uchun yuklab olish</a><small data-size></small><p class="sum">Fayl buzilmaganini tekshirish: <a href="yuklash/SHA256SUMS.txt" rel="noopener">SHA-256 ro'yxati</a>. PowerShell'da <code>Get-FileHash Flickcube-Setup.exe</code> natijasi ro'yxatdagiga mos kelsin.</p></li>
+    <li><h3>O'yinga modni qo'shing</h3><p>Mod Minecraft 1.21 dan 26.2 gacha, Fabric va Forge bilan ishlaydi. Versiyangizni tanlang, fayl va aynan shu versiya uchun qo'llanma chiqadi.</p><a class="btn" href="#mod">Versiyani tanlash</a></li>
+    <li><h3>Ikkalasini oching</h3><p>O'yinda biror dunyoga kiring, ilova o'zi ulanadi. «Videoga yozish»ni bossangiz, tayyor MP4 Yuklamalar papkasiga yoki Sozlamalarda tanlagan joyingizga tushadi.</p></li>
+  </ol>
+  <div class="mod" id="mod">
+    <div class="mod-pick">
+      <h2>O'yiningiz qaysi versiyada?</h2>
+      <div class="loader" id="yuklovchi" role="group" aria-label="Mod yuklovchi"></div>
+      <div id="versiyalar" role="group" aria-label="Minecraft versiyasi"></div>
+      <p id="maslahat"></p>
+    </div>
+    <div class="mod-get" aria-live="polite">
+      <h3 id="modnom"></h3>
+      <a class="btn" id="modfayl" download>Modni yuklab olish</a>
+      <small id="modhajm"></small>
+      <ol id="modqadam"></ol>
+    </div>
+  </div>
+  <div class="ask">
+    <details><summary>Versiyamni qayerdan bilaman?</summary><p>O'yinning bosh menyusida, chap pastki burchakda yozilgan: masalan, «Minecraft 1.21.4». Yonida Fabric yoki Forge so'zi bo'lsa, mod yuklovchi ham bor. Serverda o'ynasangiz, server qaysi versiyada bo'lsa, o'shani tanlang.</p></details>
+    <details><summary>Fabric yaxshimi yoki Forge?</summary><p>Flickcube ikkalasida bir xil ishlaydi. Boshqa modlaringiz bo'lsa, ular qaysi biriga yozilgan bo'lsa, shuni tanlang. Birinchi marta qo'yayotgan bo'lsangiz, Fabric'ni o'rnatish osonroq va shader ham shu yerda ishlaydi. NeoForge boshqa dastur, unga mod hali yo'q.</p></details>
+    <details><summary>mods papkasi qayerda?</summary><p>Klaviaturada Win va R ni birga bosing, <code>%APPDATA%\.minecraft</code> deb yozing va Enter'ni bosing. Ichida mods papkasi bo'lmasa, o'zingiz oching. TLauncher va boshqa launcherlarda o'yin papkasi boshqa joyda bo'lishi mumkin, uni launcher sozlamasidan ochasiz.</p></details>
+    <details><summary>Shader ishlatsam bo'ladimi?</summary><p>Fabric'da bo'ladi: <a href="https://modrinth.com/mod/iris" rel="noopener">Iris</a> va <a href="https://modrinth.com/mod/sodium" rel="noopener">Sodium</a> modlarining o'z versiyangizga mosini mods papkasiga qo'shing. Shaderni ilova sahnangiz uslubiga qarab o'zi tanlaydi: qo'rqinchli, kulgili va jang sahnasiga har xil. Yoqqanini ilovaning o'zidan yuklab olasiz, u muallifning Modrinth sahifasidan keladi. Biz shaderni 1.21.1 da sinaganmiz. Shadersiz video hamma versiyada yoziladi.</p></details>
+    <details><summary>O'yin ochilmadi yoki ilova ulanmadi</summary><p>Avval mod fayli nomidagi versiya va yuklovchi o'yiningiznikiga mosligini tekshiring. mods papkasida Flickcube'ning bitta fayli qolsin, eskisini o'chiring. Ilova ulanishi uchun Flickcube ochiq bo'lsin va o'yinda biror dunyoga kiring.</p></details>
+    <details><summary>Windows «kompyuteringizni himoya qildi» deb chiqardi</summary><p>Dastur yangi va hali raqamli imzosi yo'q, shuning uchun Windows ogohlantiradi. Faylni aynan shu saytdan olgan bo'lsangiz, «Batafsil», keyin «Baribir ishga tushirish»ni bosing.</p></details>
+    <details><summary>AI yordamchi uchun nima kerak?</summary><p>AI alohida yuklanadi, ilovaning qolgan hamma joyi usiz ham ishlaydi. Kuchli model 7,2 GB, unga 6 GB videoxotira va 16 GB operativ xotira kerak. Yengili 6,1 GB, 8 GB operativ xotirali kompyuterda ham ishlaydi.</p></details>
+    <details><summary>Minecraft'siz ishlaydimi?</summary><p>Sahna yasash, harakat olish, montaj va ko'rib chiqish ishlaydi. Rol yozish va sahnani videoga olish uchun Minecraft kerak bo'ladi.</p></details>
+    <details><summary>Qanday kompyuter kerak?</summary><p>64 bitli Windows 10 yoki 11 va taxminan 1 GB bo'sh joy. Minecraft ishlaydigan kompyuter yetadi, shader uchun alohida videokarta yaxshi.</p></details>
+  </div>
+</section>
+</main>
+<footer><svg class="mark" width="36" height="33" viewBox="4 8 92 84" aria-hidden="true"><path class="m1" d="M74.59 53.10L88.63 53.10L70.21 85.01L33.37 85.01L40.39 72.85Z"/><path class="m2" d="M35.02 69.75L28.00 81.91L9.58 50.00L28.00 18.09L35.02 30.25Z"/><path class="m3" d="M40.39 27.15L33.37 14.99L70.21 14.99L88.63 46.90L74.59 46.90Z"/></svg><b>Flickcube</b><p>Saytdagi hamma lavha Flickcube'ning o'zida yasalgan. Minecraft'ning rasmiy mahsuloti emas, Mojang yoki Microsoft tomonidan tasdiqlanmagan va ular bilan bog'liq emas. Video yozish uchun FFmpeg (GPL), 3D uchun three.js (MIT) ishlatiladi.</p></footer>
+<script src="sayt.js" defer></script>
+<script type="module" src="bosh.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿# Flickcube — fayllar SHA-256 yigindisi (haqiqiyligini tekshirish uchun).
+# Windows PowerShell: Get-FileHash <fayl> -Algorithm SHA256
+# Natija shu ro'yxatdagi bilan bir xil bo'lsa, fayl buzilmagan.
+
+20d0da19efee6bf31755edd1e8a85d53ea99bf30e06d3cea872aa48d2d75ffaa  Flickcube-Setup.exe
+9aeaf41c198d61e5f199456c093d412f26f4048c86b5cba22baefd08dac56113  flickcube-fabric-1.21.1-0.2.0.jar
+ef862ac5d14c98811e57ac9eefa16ea9d4384e65bc3a3c14075af5debe286624  flickcube-fabric-1.21.10-0.2.0.jar
+8e24ec7e8137b8b2fd07986e13510ee6b276b93e37011dc48e340d63a61a03d6  flickcube-fabric-1.21.11-0.2.0.jar
+b4c77fcea389f798472d750cb3c6318b5c6c1111faaa4135c557b7f8c02a0753  flickcube-fabric-1.21.3-0.2.0.jar
+7c7ffdfe023d284342946d1adb26410d26a4884daeab5a1d753bcecd2da84899  flickcube-fabric-1.21.4-0.2.0.jar
+8e1c9e3543fd742a1e8611cf035338e536c8a5b7e3d779339d339cb41927d863  flickcube-fabric-1.21.5-0.2.0.jar
+51c37f8c95306723d2207e3fcf84a76f1d8e7a8bc48a6eb370530501b2a7ae81  flickcube-fabric-1.21.8-0.2.0.jar
+5cd52e05e33cdaa797dc56972bd0538a560606c3f45c7b03573b798269306f3c  flickcube-fabric-26.1.2-0.2.0.jar
+bcc980d8eddade4e6fb044c89c06a0deae657d4246aef35637c80be060853291  flickcube-fabric-26.2-0.2.0.jar
+cd60d9f286c4ecfe1ff88c1ea0e15e239777291b277a93b1c42faadcb848903e  flickcube-forge-1.21.1-0.2.0.jar
+854e61c452fea3be1458c948fdacddd5cd8bbb473b11e9067470cdad87ec0604  flickcube-forge-1.21.10-0.2.0.jar
+2198e0e3a4e00402511efc5380ce12ec7c04e118c9c4def48b91aa41bda1661e  flickcube-forge-1.21.11-0.2.0.jar
+7247b30b2ff1a8780a1f2dda8dce745e4984dd5c623924a5a557b638c70c0c60  flickcube-forge-1.21.3-0.2.0.jar
+0383634fedc55966dc54319c51a7e080c7a0572e321efc30e4dba4d0c49d800d  flickcube-forge-1.21.4-0.2.0.jar
+c842cccfed93f67561fa2fd8623288edb44ead904fc69d443bcebc6971530996  flickcube-forge-1.21.5-0.2.0.jar
+625c6c623a4755263e408a262d166ac84f446ebb407e39d7c970ee6f576fbf04  flickcube-forge-1.21.8-0.2.0.jar
+df084f3738b85417ec61fcc6e08682cb787443bdfd472c850eb2add8cbb4f150  flickcube-forge-26.1.2-0.2.0.jar
+f15137581d4a53637cab65eb2ecb11d7664d0d1eb9108b5597a9af1eccf1daec  flickcube-forge-26.2-0.2.0.jar

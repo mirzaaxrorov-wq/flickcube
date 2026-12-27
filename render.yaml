@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: flickcube
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: ./ommaviy
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self'; form-action 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: X-Content-Type-Options
+        value: "nosniff"
+      - path: /*
+        name: X-Frame-Options
+        value: "DENY"
+      - path: /*
+        name: Referrer-Policy
+        value: "strict-origin-when-cross-origin"
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: "same-origin"
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=63072000; includeSubDomains"
+      - path: /media/*
+        name: Cache-Control
+        value: "public, max-age=604800"

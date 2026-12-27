@@ -1,0 +1,11 @@
+# Xavfsizlik sarlavhalari (Netlify / Cloudflare Pages shu faylni o'qiydi).
+# GitHub Pages bu faylni o'qimaydi — u yerda index.html dagi CSP meta ishlaydi.
+# CSP ichidagi sha256 ikki ichki skript (importmap va rejim) uchun; ular o'zgarsa yangilang.
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self'; form-action 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
