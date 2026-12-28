@@ -1,6 +1,29 @@
 {
  "versiyalar": [
   {
+   "v": "0.4.3",
+   "sana": "2026-12-28",
+   "yangi": [
+    "Nusxalash: Ctrl+C va Ctrl+V endi poza kalitlari, sahna bloklari va montaj qatlamlarida ishlaydi. Harakatni boshqa pozaga yoki boshqa qahramonga ham qo'yasiz.",
+    "Poza va sahnada bir nechtasini birdan belgilash: Ctrl bosib bosing yoki Shift bosib torting. Keyin birga surasiz, qirqasiz yoki o'chirasiz.",
+    "Qo'ldagi narsaga vaqt belgilash: narsa siz aytgan paytda paydo bo'ladi va yo'qoladi. Bitta qahramonga ketma-ket har xil narsa berasiz.",
+    "Poza muharririda ham qo'lga narsa berasiz, vaqti bilan birga sahnaga o'tadi."
+   ],
+   "tuzatildi": [
+    "Qo'lga berilgan narsa sahnaning oxirigacha turib qolardi, vaqtini belgilab bo'lmasdi."
+   ],
+   "toliq": {
+    "hajm": 278802944,
+    "sha": "664183783a32b96e706631c73596be87fd783749d00b00b2ec1e30c14a80b829"
+   },
+   "kichik": {
+    "hajm": 68497920,
+    "sha": "c043829ca7cee3a6c8d8cf7e538a53f68df3984ea55815521f30d37bbdc4948a",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "YmZzo_UFc4xqwPdB6Lkf8Cu1Wi3O-DxZm4tDQC8VJMKSf9CnlirfB5QmtQnfs9-IdC44mbeq-BWtTCDX3MCgAA"
+  },
+  {
    "v": "0.4.1",
    "sana": "2026-12-28",
    "yangi": [
