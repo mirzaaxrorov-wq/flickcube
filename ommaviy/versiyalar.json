@@ -1,6 +1,33 @@
 {
  "versiyalar": [
   {
+   "v": "0.4.1",
+   "sana": "2026-12-28",
+   "yangi": [
+    "Hayvon va moblar: ot, bo'ri, zombi va boshqalarni sahnaga qo'shasiz, harakat berasiz, xohlagancha poza qilasiz. Ro'yxat o'yiningizdan olinadi, buning uchun o'yinni mod bilan bir marta oching.",
+    "O'z modelingizni yuklash: .bbmodel, .geo.json, .glb va .obj fayllar.",
+    "O'yinda hayvon yoki mob rolini o'zingiz o'ynab yozib olasiz.",
+    "Qahramon, hayvon, jihoz va chiroqni sichqoncha bilan bosgan joyingizga qo'yasiz. Portlash, chaqmoq va boshqa effektlarning joyini ham shunday tanlaysiz.",
+    "Chiroqlar har bir qahramon va hayvonga alohida tushadi, xohlasangiz bittasiga boshqa yorug'lik berasiz.",
+    "Klaviatura tugmalarini Sozlamalarda o'zgartirasiz. Kalit kadr qo'yish endi Q tugmasida, oldin K edi."
+   ],
+   "tuzatildi": [
+    "Qo'shilgan qahramon kadrga tushmay qolsa, ilova endi ogohlantiradi va kadr ichiga qo'yib beradi.",
+    "Chiroqlar qahramonlar uzoq turganda bo'sh joyni yoritib qolardi.",
+    "1.21.6 va undan yangi versiyalarda video juda sekin yozilardi."
+   ],
+   "toliq": {
+    "hajm": 278757888,
+    "sha": "c5a96ae6d2da639f073fe776b083e840d50d9298a581a7acbc028ee373d92b50"
+   },
+   "kichik": {
+    "hajm": 68452864,
+    "sha": "9f3a6872427baad7add4b86e2359c55090855feeae2abf4da232c59dfb9bac45",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "f2edHnw7bfqw3__rhIEt3xlJpcFKYK7EazE4mxgTOdpByBXzLu6nQLZmQX_wNFLuiKqazTf7TwsY91pckXlnCg"
+  },
+  {
    "v": "0.2.0",
    "sana": "2026-12-27",
    "yangi": [
