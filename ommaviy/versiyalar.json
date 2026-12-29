@@ -1,6 +1,26 @@
 {
  "versiyalar": [
   {
+   "v": "0.4.5",
+   "sana": "2026-12-29",
+   "yangi": [
+    "O'yinda yozilgan qahramonning faqat bir qismini ham burish mumkin: yozuv blokini ikkiga bo'lib, kerakli bo'lakni tanlaysiz."
+   ],
+   "tuzatildi": [
+    "«Qayoqqa qaragan» o'yinda yozilgan qahramonlarda ishlamasdi. Endi qahramon buriladi, yurgan yo'li o'zgarmaydi."
+   ],
+   "toliq": {
+    "hajm": 278829056,
+    "sha": "411865f164e11fb31023a4eeae242b29ed050e2c8f5560bb9df658c205272a8f"
+   },
+   "kichik": {
+    "hajm": 68524032,
+    "sha": "0f02dc3cf1904f03fa978f9d84f54b4120f9eda1d785b148ea53142c5bc36edf",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "BWpVWtOlYk50ApjrPNnj7aQ4UbIhhyfPyaZWOUoLVBJRDT8wPL9K99SK9Q8EgXuFhFT_xnZZO8G2jSDZCGHRDw"
+  },
+  {
    "v": "0.4.4",
    "sana": "2026-12-29",
    "yangi": [
