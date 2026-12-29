@@ -1,6 +1,25 @@
 {
  "versiyalar": [
   {
+   "v": "0.4.6",
+   "sana": "2026-12-29",
+   "yangi": [],
+   "tuzatildi": [
+    "Ko'z tagi va qovoq rangi endi yuzning o'zidan olinadi. Sochi peshonasini yopgan skinlarda u soch rangida chiqardi.",
+    "Yuzining yarmi niqobli skinlarda har bir ko'z o'z tomonidagi rangni oladi."
+   ],
+   "toliq": {
+    "hajm": 278845952,
+    "sha": "b358f9f769bfe799274c4e00139755fe7cc86df99c014ff63ba9f10ac70fc82b"
+   },
+   "kichik": {
+    "hajm": 68540928,
+    "sha": "98f63f48a3a23e83dcb0c21b71e4c041cad525aa8bb0a8083a4294b539163e13",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "Idb_M3P-ETNLNXUZp0dbNrToxrKGMhimjXKs5cQ5VjiWPQnpO9yofUFjkLIjLNWmA6D5wSOQr6KkaFn1UE0gBQ"
+  },
+  {
    "v": "0.4.5",
    "sana": "2026-12-29",
    "yangi": [
