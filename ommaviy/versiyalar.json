@@ -1,6 +1,26 @@
 {
  "versiyalar": [
   {
+   "v": "0.4.7",
+   "sana": "2026-12-29",
+   "yangi": [
+    "O'zingiz olgan kamera ustiga tayyor kadr qo'ysangiz (fon cho'zilishi, aylanish, yaqinlashish va boshqalar), u endi siz olgan rakursda ishlaydi. Kuchini o'zgartirasiz yoki «Tayyor rakurs»ga o'tasiz.",
+    "Rejissyor kadri ham o'z kamerangiz ustiga qo'yilsa, o'sha ko'rinishdan boshlanadi.",
+    "O'yinda yozilgan kamera ustiga qo'yilgan kadr tugagach, yozilgan kamera davom etadi."
+   ],
+   "tuzatildi": [],
+   "toliq": {
+    "hajm": 278850048,
+    "sha": "c684556e58c0c4c825894a121c0ab83002f0b3e30964008c109339bfabd54995"
+   },
+   "kichik": {
+    "hajm": 68545024,
+    "sha": "e1a3916d793b57b6c96755f058778d0ca8ef30dbc483ac970ec4928663f8f3d2",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "_N_tfdJfa8bvB2kT3CeFUDJKvYwxNf5unTh5W7bx3MBkG7k-ITXitKrso0ml0f1LfHdO_1CTe9eLHAXTDWKNAA"
+  },
+  {
    "v": "0.4.6",
    "sana": "2026-12-29",
    "yangi": [],
