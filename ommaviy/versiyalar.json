@@ -1,6 +1,33 @@
 {
  "versiyalar": [
   {
+   "v": "0.6.1",
+   "sana": "2027-01-01",
+   "yangi": [
+    "AnimatShop: foydalanuvchilar yasagan poza va yuz effektlari do'koni. O'zingiznikini joylaysiz yoki boshqalarnikini olasiz. Bepul hisob 10 tagacha bepul poza joylaydi. Premium olganlarga 150 cubeCoin beriladi, ular 50 tagacha joylaydi va narx ham qo'yadi.",
+    "AnimatShop'da joylash va sotib olish uchun «Profilim»da hisobdan chiqib, Google bilan bir marta qayta kiring.",
+    "Qahramonning ko'zidan olish: kamera uning boshida turadi, qo'li va ushlagan buyumi ko'rinadi. Istalgan joyda o'z kamerangizga o'tasiz va qaytasiz.",
+    "Poza muharririda qo'ldagi buyumni surish, burish va kattalashtirish mumkin.",
+    "Poza muharririda tana qismlarini cho'zish mumkin: bosh, qo'l va oyoqni kattalashtirasiz yoki uzaytirasiz.",
+    "O'yinda rol yozib bo'lingach, dunyo avvalgi holiga qaytadi, singan va qo'yilgan bloklar esa filmda ko'rinadi. Bu faqat yakka o'yinda ishlaydi.",
+    "Uz Avto modi o'rnatilgan bo'lsa, mashinalar ham filmga yoziladi."
+   ],
+   "tuzatildi": [
+    "Tayyor shablonlar olib tashlandi, o'rnini AnimatShop egalladi. Avval yasagan loyihalaringiz joyida qoladi.",
+    "Poza rasmlarida qahramon kadrga to'liq sig'adi."
+   ],
+   "toliq": {
+    "hajm": 279766528,
+    "sha": "e818898922154bc748b2750aa055e7b9f67ce55f04c22e0dfa4300fb2eb92c66"
+   },
+   "kichik": {
+    "hajm": 69462016,
+    "sha": "7125083eba08badeaf613447e057e0bf053eb3f8676b83dd1cdfd697b79bf4dd",
+    "asos": "03dbe3af2393883c8559"
+   },
+   "imzo": "qSxWlD0b9YhzpJsVO3N0smxXrTJSSd49HssC4yqNVoXBZCdaO0dPpqDmU0hRvw8Q_bDo3fUqnaXjTjLUcHALDg"
+  },
+  {
    "v": "0.4.7",
    "sana": "2026-12-29",
    "yangi": [

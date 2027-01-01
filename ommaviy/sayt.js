@@ -262,3 +262,10 @@ function setupUrl(host, path) {
 const OMBOR = 'mirzaaxrorov-wq/flickcube';
 const setup = setupUrl(location.hostname, location.pathname) || (OMBOR && `https://github.com/${OMBOR}/releases/latest/download/Flickcube-Setup.exe`);
 if (setup) for (const a of document.querySelectorAll('[data-setup]')) a.href = setup;
+
+// Kirganlar soni: serverga bitta bo'sh so'rov ketadi. Cookie qo'yilmaydi, manzil saqlanmaydi. Manzilni tools/server.cjs qo'yadi.
+const SANOQ = 'https://flickcube-server.onrender.com';
+if (SANOQ && !navigator.webdriver) {
+  fetch(`${SANOQ}/sayt`, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+  document.querySelector('footer p')?.append(' Sayt faqat kirganlar sonini sanaydi: cookie qo\'yilmaydi, IP manzil saqlanmaydi.');
+}

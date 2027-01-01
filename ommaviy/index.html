@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Xavfsizlik: faqat o'z fayllarimiz va Google Fonts; ichki skriptlar aniq hash bilan (importmap va rejim).
      Ichki skript matni o'zgarsa, hashni qayta hisoblang. frame-ancestors/HSTS sarlavhada (server.cjs, _headers). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self' https://flickcube-server.onrender.com; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Flickcube: Minecraft animatsiyasini o'zingiz yasang</title>
 <meta name="description" content="Minecraft'da rolni o'zingiz o'ynaysiz yoki tayyor harakatni tanlaysiz, kamera va chiroqni qo'yasiz. Tayyor filmni o'yinning o'zi yozadi. Windows uchun, o'zbek tilida.">
@@ -118,8 +118,8 @@
 </section>
 
 <section class="ready" id="sahna">
-  <div class="mid"><h2>Tayyor sahnadan boshlang</h2><p>11 ta shablon bor. Ism, skin va gaplarni o'zgartirasiz, qolgani joyida turadi.</p></div>
-  <div class="reel" id="reel" tabindex="0" aria-label="Shablonlar"></div>
+  <div class="mid"><h2>Shunday sahnalar yasaysiz</h2><p>Pastdagi sahnalarning hammasi Flickcube'da olingan. Pozani o'zingiz yasaysiz yoki AnimatShop'dan boshqalar joylaganini olasiz.</p></div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Flickcube'da olingan sahnalar"></div>
   <div class="reel-nav"><button type="button" id="prev" aria-label="Oldingi sahna"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="dots"></div><button type="button" id="next" aria-label="Keyingi sahna"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
@@ -152,7 +152,8 @@
         <li>Loyihalar uchun 1 GB joy</li>
         <li>Montajning asosiy turlari</li>
         <li>AI agent — cheksiz</li>
-        <li>Poza muharriri, kiyintirish, shablonlar</li>
+        <li>Poza muharriri, kiyintirish</li>
+        <li>AnimatShop — 10 tagacha bepul poza joylash</li>
       </ul>
     </div>
     <div class="tcard prem">
@@ -167,7 +168,8 @@
         <li>Loyihalar uchun joy cheksiz</li>
         <li>Montajning hamma turi — 3D, ijtimoiy, kino</li>
         <li>AI agent — cheksiz</li>
-        <li>Poza muharriri, kiyintirish, shablonlar</li>
+        <li>Poza muharriri, kiyintirish</li>
+        <li>AnimatShop — 150 cubeCoin, 50 tagacha poza</li>
       </ul>
       <a class="btn" id="sotib" href="https://t.me/flickcube_bot" rel="noopener">Premium sotib olish</a>
       <small>Muddat tugamasdan uzaytirsangiz, yangi 35 kun qolgan kunlarga qo'shiladi.</small>

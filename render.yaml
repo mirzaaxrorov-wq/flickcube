@@ -7,7 +7,7 @@ services:
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self'; form-action 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-IVvVXrhkOCXJ6HsC4rWL4IYFGS3WvXbugAH32qboNDs=' 'sha256-I0XItydJuQkklIQ9gQKSJKvX5B577Wws0dQTg+T4Go0='; connect-src 'self' https://flickcube-server.onrender.com; form-action 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Content-Type-Options
         value: "nosniff"
